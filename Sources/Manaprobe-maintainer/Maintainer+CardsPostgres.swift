@@ -13,11 +13,11 @@ extension Maintainer {
         
         let label = "processOtherCardsData"
         let date = startActivity(label: label)
-            
+        
         try await createOtherLanguages()
         try await createOtherPrintings()
         try await createVariations()
-            
+        
         endActivity(label: label, from: date)
     }
     
@@ -173,11 +173,11 @@ extension Maintainer {
         ]
         try await exec(query: query, with: parameters)
     }
-
+    
     func createOtherLanguages() async throws {
         try await exec(query: "select createOrUpdateCardOtherLanguages()")
     }
-
+    
     func createOtherPrintings() async throws {
         try await exec(query: "select createOrUpdateCardOtherPrintings()")
     }
@@ -227,7 +227,7 @@ extension Maintainer {
         
         var multiverseIds = "{}"
         if let a = card["multiverse_ids"] as? [Int],
-            !a.isEmpty {
+           !a.isEmpty {
             multiverseIds = "\(a)"
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
@@ -237,7 +237,7 @@ extension Maintainer {
         if let name = card["name"] as? String {
             nameSection = sectionFor(name: name) ?? "NULL"
         }
-
+        
         var numberOrder = Double(0)
         if collectorNumber != "NULL" {
             numberOrder = order(of: collectorNumber)
@@ -269,7 +269,7 @@ extension Maintainer {
         
         var artists = "{}"
         if let a = card["artist"] as? String,
-            !a.isEmpty {
+           !a.isEmpty {
             var array = [String]()
             
             for person in a.components(separatedBy: "&").map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) }) {
@@ -285,12 +285,12 @@ extension Maintainer {
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
         }
-
+        
         
         
         var frameEffects = "{}"
         if let a = card["frame_effects"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             frameEffects = "\(a)"
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
@@ -298,7 +298,7 @@ extension Maintainer {
         
         var colors = "{}"
         if let a = card["colors"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             colors = "\(a)"
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
@@ -306,7 +306,7 @@ extension Maintainer {
         
         var colorIdentities = "{}"
         if let a = card["color_identity"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             colorIdentities = "\(a)"
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
@@ -314,7 +314,7 @@ extension Maintainer {
         
         var colorIndicators = "{}"
         if let a = card["color_indicator"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             colorIndicators = "\(a)"
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
@@ -333,15 +333,15 @@ extension Maintainer {
         
         let faceOrder = card["face_order"] as? Int ?? Int(0)
         let cleanCollectorNumber = collectorNumber.replacingOccurrences(of: "★", with: "star")
-                                                  .replacingOccurrences(of: "†", with: "cross")
+            .replacingOccurrences(of: "†", with: "cross")
         let newId = card["new_id"] as? String ?? "\(set)_\(language)_\(cleanCollectorNumber)"
         let oracle_id = card["oracle_id"] as? String ?? "NULL"
         let id = card["id"] as? String ?? "NULL"
-
+        
         let typeLine = (card["type_line"] as? String ?? "NULL")
             .replacingOccurrences(of: "[", with: "")
             .replacingOccurrences(of: "]", with: "")
-
+        
         let printedTypeLine = (card["printed_type_line"] as? String ?? "NULL")
             .replacingOccurrences(of: "[", with: "")
             .replacingOccurrences(of: "]", with: "")
@@ -359,7 +359,7 @@ extension Maintainer {
                 .replacingOccurrences(of: "[", with: "{")
                 .replacingOccurrences(of: "]", with: "}")
         }
-            
+        
         var artCropURL = "NULL"
         var normalURL = "NULL"
         var pngURL = "NULL"
@@ -382,7 +382,7 @@ extension Maintainer {
         
         var games = "{}"
         if let a = card["games"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             let array = a.map { capitalize(string: displayFor(name: $0)) }
             games = "\(array)"
                 .replacingOccurrences(of: "[", with: "{")
@@ -391,7 +391,7 @@ extension Maintainer {
         
         var keywords = "{}"
         if let a = card["keywords"] as? [String],
-            !a.isEmpty {
+           !a.isEmpty {
             let array = a.map { capitalize(string: displayFor(name: $0)) }
             keywords = "\(array)"
                 .replacingOccurrences(of: "[", with: "{")
@@ -460,5 +460,73 @@ extension Maintainer {
             keywords
         ] as [Any]
         try await exec(query: query, with: parameters)
+    }
+    
+    func create(prices: [String: Any]) async throws {
+        let language = prices["lang"] as? String ?? "NULL"
+        let set = prices["set"] as? String ?? "NULL"
+        let collectorNumber = prices["collector_number"] as? String ?? "NULL"
+        let cleanCollectorNumber = collectorNumber.replacingOccurrences(of: "★", with: "star")
+            .replacingOccurrences(of: "†", with: "cross")
+        let newId = prices["new_id"] as? String ?? "\(set)_\(language)_\(cleanCollectorNumber)"
+        
+        var usd = Double(0)
+        var usdFoil = Double(0)
+        var usdEtched = Double(0)
+        var eur = Double(0)
+        var eurFoil = Double(0)
+        var tix = Double(0)
+        
+        if let dict = prices["prices"] as? [String: Any] {
+            if let value = dict["usd"] as? String,
+               let price = Double(value) {
+                usd = price
+            }
+            
+            if let value = dict["usd_foil"] as? String,
+               let price = Double(value) {
+                usdFoil = price
+            }
+            
+            if let value = dict["usd_etched"] as? String,
+               let price = Double(value) {
+                usdEtched = price
+            }
+            
+            if let value = dict["eur"] as? String,
+               let price = Double(value) {
+                eur = price
+            }
+            
+            if let value = dict["eur_foil"] as? String,
+               let price = Double(value) {
+                eurFoil = price
+            }
+            
+            if let value = dict["tix"] as? String,
+               let price = Double(value) {
+                tix = price
+            }
+        }
+        
+        if usd > 0
+            || usdFoil > 0
+            || usdEtched > 0
+            || eur > 0
+            || eurFoil > 0
+            || tix > 0 {
+
+            let query = "SELECT createOrUpdateCardPrice($1,$2,$3,$4,$5,$6,$7)"
+            let parameters = [
+                newId,
+                usd,
+                usdFoil,
+                usdEtched,
+                eur,
+                eurFoil,
+                tix
+            ] as [Any]
+            try await exec(query: query, with: parameters)
+        }
     }
 }

@@ -9,7 +9,7 @@ import Foundation
 import PostgresClientKit
 
 enum CardsDataType {
-    case misc, cards, partsAndFaces
+    case misc, cards, partsAndFaces, pricing
 }
 
 extension Maintainer {
@@ -25,6 +25,8 @@ extension Maintainer {
             "createCards"
         case .partsAndFaces:
             "createCardPartsAndFaces"
+        case .pricing:
+            "createCardPricing"
         }
         let date = startActivity(label: label)
         let callback: ([[String: Any]]) -> [() async throws -> Void] = { cards in
@@ -38,8 +40,9 @@ extension Maintainer {
                     processes.append(contentsOf: self.createCardProcesses(dict: card))
                 case .partsAndFaces:
                     processes.append(contentsOf: self.createCardPartsAndFacesProcesses(dict: card))
+                case .pricing:
+                    processes.append(contentsOf: self.createCardPricingProcesses(dict: card))
                 }
-                
             }
             return processes
         }
@@ -261,6 +264,16 @@ extension Maintainer {
             }
         }
         
+        return processes
+    }
+    
+    private func createCardPricingProcesses(dict: [String: Any]) -> [() async throws -> Void] {
+        var processes = [() async throws -> Void]()
+        
+        processes.append({
+            try await self.create(prices: dict)
+        })
+
         return processes
     }
     

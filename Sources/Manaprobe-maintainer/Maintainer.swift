@@ -15,14 +15,6 @@ import SSLService
 class Maintainer {
     // MARK: - Constants
 
-    // TCGPlayer
-    public enum TCGPlayer {
-        public static let apiVersion = "v1.39.0"
-        public static let apiLimit   = 300
-        public static let partnerKey = "ManaGuide"
-        public static let publicKey  = "A49D81FB-5A76-4634-9152-E1FB5A657720"
-        public static let privateKey = "C018EF82-2A4D-4F7A-A785-04ADEBF2A8E5"
-    }
     let printMilestone     = 3000
     let cachePath          = "/tmp"
     let emdash             = "\u{2014}"
@@ -124,14 +116,15 @@ class Maintainer {
         })
 
         if isFullUpdate {
-            processes.append(contentsOf: fetchResources())
+            processes.append(contentsOf: fetchAllResources())
             processes.append(contentsOf: updateResources())
+        } else {
+            processes.append(contentsOf: fetchCardResources())
         }
         
-        // TODO: wait for the TCGPlayer application
-//        processes.append({
-//            try await self.processPricingData()
-//        })
+        processes.append({
+            try await self.processCardsData(type: .pricing)
+        })
         processes.append({
             try await self.processServerReindex()
         })

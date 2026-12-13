@@ -70,7 +70,7 @@ enum Resource: Equatable, Hashable, Identifiable, CaseIterable {
 }
 
 extension Maintainer {
-    func fetchResources() -> [() async throws -> Void] {
+    func fetchAllResources() -> [() async throws -> Void] {
         var processes = [() async throws -> Void]()
         filePrefix = "manaprobe-\(Date().timeIntervalSince1970)"
         
@@ -96,6 +96,19 @@ extension Maintainer {
         })
         processes.append({
             try await self.fetchCardImages()
+        })
+        return processes
+    }
+    
+    func fetchCardResources() -> [() async throws -> Void] {
+        var processes = [() async throws -> Void]()
+        filePrefix = "manaprobe-\(Date().timeIntervalSince1970)"
+        
+        processes.append({
+            try await self.fetchData(from: self.getDownloadURI(resource: .cards),
+                                     saveTo: Resource.cards.localPath(self.cachePath, self.filePrefix),
+                                     unpack: true,
+                                     headers: Resource.sets.headers)
         })
         return processes
     }
