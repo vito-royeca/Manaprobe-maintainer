@@ -680,11 +680,19 @@
 	</dict>
 	<key>atrc</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trc</string>
+		<key>keyrune_unicode</key>
+		<string>ea26</string>
 		<key>logo_code</key>
 		<string>trc</string>
 	</dict>
 	<key>atrk</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trk</string>
+		<key>keyrune_unicode</key>
+		<string>ea25</string>
 		<key>logo_code</key>
 		<string>a58</string>
 	</dict>
@@ -3006,6 +3014,10 @@
 	</dict>
 	<key>mbc</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>mbc</string>
+		<key>keyrune_unicode</key>
+		<string>ea2c</string>
 		<key>logo_code</key>
 		<string>mbc</string>
 	</dict>
@@ -6680,6 +6692,10 @@
 	</dict>
 	<key>sds</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>sds</string>
+		<key>keyrune_unicode</key>
+		<string>ea2e</string>
 		<key>logo_code</key>
 		<string>sds</string>
 	</dict>
@@ -8534,6 +8550,10 @@
 	</dict>
 	<key>trc</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trc</string>
+		<key>keyrune_unicode</key>
+		<string>ea26</string>
 		<key>logo_code</key>
 		<string>trc</string>
 	</dict>
@@ -8557,6 +8577,10 @@
 	</dict>
 	<key>trk</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trk</string>
+		<key>keyrune_unicode</key>
+		<string>ea25</string>
 		<key>logo_code</key>
 		<string>trk</string>
 	</dict>
@@ -8778,11 +8802,19 @@
 	</dict>
 	<key>ttrc</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trc</string>
+		<key>keyrune_unicode</key>
+		<string>ea26</string>
 		<key>logo_code</key>
 		<string>trc</string>
 	</dict>
 	<key>ttrk</key>
 	<dict>
+		<key>keyrune_class</key>
+		<string>trk</string>
+		<key>keyrune_unicode</key>
+		<string>ea25</string>
 		<key>logo_code</key>
 		<string>trk</string>
 	</dict>
